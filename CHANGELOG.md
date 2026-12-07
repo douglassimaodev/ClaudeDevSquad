@@ -4,6 +4,26 @@ All notable changes to the `dev-squad` plugin. Write notes under **Unreleased** 
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-07
+
+### Added
+- Agent `security` (Opus 5.5): an on-request red team for the project's own app. It is never started automatically — only when the user asks to security-test / pentest / "try to hack" / audit / threat-model. It attacks a local instance (fresh `_qa_` database, dropped after) or a user-named local/staging target, confirms vulnerabilities with proof-of-concept evidence (no exfiltration, no DoS, never production or third-party hosts), is stack-aware (IDOR/ownership, EF/SQL injection, JWT/Identity, XSS, mass assignment, CORS/CSRF, secrets, misconfig), and writes a remediation report to `ProjectInfo/security/` plus `Backlog` lines for the tech lead to triage into fix tasks. Read-only on code; never commits.
+- Skill `dotnet-angular-integration`: the wire between API and SPA (contract flow, camelCase/string enums/UTC dates/DateOnly/decimals, paging envelope, ProblemDetails status handling and 422-to-form mapping with `toApiProblem`/`applyServerErrors`, JWT/refresh flow, CORS and dev proxy, full-stack checklist).
+- Reference code loaded on demand: `dotnet-mariadb-stack/references/` (controller, service, validator, repository, entity and `AppUser` configuration, UTC `DateTime` converter, exception handler, `Program.cs`; unit and integration test shapes) and `angular-stack/references/` (load state, API service, page container, presentational component, leak-free subscriptions, typed form with server errors, interceptor, routes; component, leak, service and Playwright test shapes).
+- Seniors rank findings **Blocker / Should-fix / Nit**; only blockers and should-fix items request changes. From round 2 they verify previous items and review only changed code, so review loops converge.
+- QA agents attack the change with an explicit list (ownership, auth, boundaries, mass assignment, state, paging, contract; access, forms, network, data, keyboard, leaks) and record `Attacks tried`.
+- Juniors get a "How you work" section (no gold-plating, ask early, never silence warnings or tests, self-review against the checklist).
+- Tech lead: task sizing rules and contract standards; loads `dotnet-angular-integration`.
+- Quality evals `quality-review-frontend-leak` and `quality-review-backend-ownership` (seeded defects the reviewer must block). CI runs only `routing`/`resume` evals.
+
+### Changed
+- `dotnet-mariadb-stack`: ProblemDetails errors, paging, `TimeProvider`, options validation, Serilog templates, async and nullability rules, MariaDB `DateTimeKind.Unspecified` fix, utf8mb4 index limits, FluentAssertions v8 licence caution; fixed the Swashbuckle contradiction (built-in OpenAPI by default).
+- `angular-stack`: zoneless-ready state rules, forms decision, Syncfusion licence registration, i18n default, `withComponentInputBinding`, stricter typing and testing rules.
+- Agents point to the skills instead of repeating the stack description in every file.
+
+### Fixed
+- ORCHESTRATION.md, README, task and milestone templates and the `route-plan-feature` eval still described seniors as planners after `techlead` was added in 0.3.3; routing, lifecycle, CLARIFY flow and team table now match the agents.
+
 ## [0.3.3] - 2026-11-14
 
 ### Changed

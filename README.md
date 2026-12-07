@@ -1,23 +1,25 @@
 # dev-squad
 
-A Claude Code plugin with a seven-agent dev team for .NET + Angular projects.
+A Claude Code plugin with a nine-agent dev team for .NET + Angular projects (eight run the task loop; a security red-team agent runs only when you ask).
 
 | Agent | Model | Job |
 |---|---|---|
-| `backend-senior` | claude-opus-5-5 | Plans backend tasks, reviews backend code, answers the junior, implements pattern-setting tasks |
+| `techlead` | claude-fable-5-1 | Plans: roadmap, milestones, backend and frontend tasks with API contracts; clarifies task scope. Reads only `ProjectInfo/` |
+| `backend-senior` | claude-opus-5-5 | Reviews backend code (Blocker / Should-fix / Nit), answers the junior, records lessons |
 | `backend-junior` | claude-sonnet-5-5 | Implements one backend task |
-| `frontend-senior` | claude-opus-5-5 | Plans frontend tasks, reviews frontend code, answers the junior, implements pattern-setting tasks |
+| `frontend-senior` | claude-opus-5-5 | Reviews frontend and designer code and screenshots (Blocker / Should-fix / Nit), answers the junior, records lessons |
 | `frontend-junior` | claude-sonnet-5-5 | Implements one frontend task |
 | `ui-designer` | claude-opus-5-5 | Writes the design direction, builds the design system (tokens, Syncfusion theme, admin shell, shared components) and pattern-setting UI |
-| `qa-backend` | claude-sonnet-5-5 | Validates backend tasks with executed evidence (read-only on code) |
-| `qa-frontend` | claude-sonnet-5-5 | Validates frontend tasks with executed evidence (read-only on code) |
+| `qa-backend` | claude-sonnet-5-5 | Validates backend tasks with executed evidence and a recorded list of attacks (read-only on code) |
+| `qa-frontend` | claude-sonnet-5-5 | Validates frontend tasks with executed evidence and a recorded list of attacks (read-only on code) |
+| `security` | claude-opus-5-5 | **On request only.** Red-teams this project's own app (IDOR, injection, auth, XSS, mass assignment, misconfig), confirms findings with proof, reports remediation to the tech lead (read-only on code) |
 
 ## How they communicate
 
 Claude Code subagents cannot call each other, so the main conversation is the orchestrator. A `SessionStart` hook injects `workflow/ORCHESTRATION.md` (routing + lifecycle). The agents' shared memory is the **host project's** `ProjectInfo/` folder:
 
 ```
-senior (PLAN) -> T-001 todo -> junior -> in-review -> senior (REVIEW) -> changes-requested -> junior ... -> in-qa -> QA -> done | qa-failed
+techlead (BREAKDOWN) -> T-001 todo -> junior -> in-review -> senior (REVIEW) -> changes-requested -> junior ... -> in-qa -> QA -> done | qa-failed
 ```
 
 - All agents read `ProjectInfo/*.md` first; those files override the plugin's defaults.
@@ -40,12 +42,13 @@ senior (PLAN) -> T-001 todo -> junior -> in-review -> senior (REVIEW) -> changes
 
 - **Versioning is automatic.** Enable the hook once per clone: `git config core.hooksPath .githooks`. Every commit that changes `plugins/dev-squad/` without a manual bump increments the patch version in `plugin.json` and `marketplace.json` and moves the `Unreleased` notes in `CHANGELOG.md` under it. For minor/major: `node scripts/bump-version.mjs minor` (or `BUMP=minor git commit ...`).
 - **CI** (`.github/workflows/plugin-ci.yml`) on pull requests: validates the manifest, fails if plugin files changed without a version bump, and runs the eval suite when the `ANTHROPIC_API_KEY` repository secret is set (about $2 per run, capped at $5).
-- **Evals locally:** see `plugins/dev-squad/evals/README.md`.
+- **Evals locally:** see `plugins/dev-squad/evals/README.md`. `routing`/`resume` evals check dispatch; `quality` evals seed a defect and check the reviewer catches it. Re-run them after changing agents or skills.
 
 ## Skills
 
-- `dev-squad:dotnet-mariadb-stack` — backend agents (.NET latest LTS, EF Core + MariaDB, layered architecture)
-- `dev-squad:angular-stack` — frontend agents (Angular latest stable, signals, no leaks, reusability)
+- `dev-squad:dotnet-mariadb-stack` — backend agents (.NET latest LTS, EF Core + MariaDB, layered architecture, ProblemDetails); reference code in `references/`
+- `dev-squad:angular-stack` — frontend agents (Angular latest stable, signals, zoneless-ready, no leaks, reusability); reference code in `references/`
+- `dev-squad:dotnet-angular-integration` — every agent that touches the API boundary (contract flow, JSON/date/enum rules, paging, error handling, auth, CORS/proxy)
 - `dev-squad:ui-design` — frontend agents and ui-designer (design direction, admin patterns, Syncfusion theming, screenshot loop)
 - `dev-squad:init-projectinfo` — scaffolds `ProjectInfo/`
 

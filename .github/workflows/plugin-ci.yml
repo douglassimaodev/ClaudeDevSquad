@@ -47,7 +47,7 @@ jobs:
         if: env.ANTHROPIC_API_KEY != ''
         working-directory: plugins/dev-squad
         run: >
-          claude plugin eval . --trust-plugin --scaffold --runs 1 --ablation none
+          claude plugin eval . --trust-plugin --scaffold --runs 1 --ablation none --tag routing resume
           --threshold 0.8 --max-cost-usd 5 --no-publish
           --report evals/results/report.html
       - name: Skip notice

@@ -3,11 +3,11 @@
 - **Status:** todo   <!-- todo | in-progress | blocked | in-review | changes-requested | in-qa | qa-failed | done -->
 - **Area:** backend   <!-- backend | frontend -->
 - **Milestone:** M1.1   <!-- the MILESTONES.md item this task belongs to -->
-- **Pattern-setting:** no   <!-- yes = senior implements (ui-designer when UI: yes) -->
+- **Pattern-setting:** no   <!-- yes = sets a precedent later tasks mirror (new pattern, shared/core change, dependency, schema decision); reviewed more strictly; ui-designer implements it when UI: yes -->
 - **UI:** no   <!-- yes = needs approved design.md, screenshots and the ui-design skill -->
 - **Depends on:** none   <!-- e.g. T-001 -->
-- **Created by:** backend-senior | frontend-senior
-- **Example to mirror:** <path of an existing file in the repo>
+- **Created by:** techlead
+- **Example to mirror:** <path of an existing file, or "junior picks the closest existing example">
 
 ## Scope
 <What to do, in one concern. What is explicitly out of scope.>
@@ -18,8 +18,8 @@
 ## Docs to update
 - <project docs this task must keep current, e.g. docs/API.md section, release notes; "none" if none>
 
-## Contract  <!-- backend tasks define it; frontend tasks reference it -->
-<Route, verb, request, response, status/error codes. "n/a" if none.>
+## Contract  <!-- backend tasks define it; frontend tasks reference it. Standards: dev-squad:dotnet-angular-integration -->
+<Route, verb, request and response fields (type, nullable, max length), status codes (201/204, 404 for another user's data, 409, 422 with the fields that can fail), paging and ordering. "n/a" if none.>
 
 ## Acceptance criteria
 1. <criterion>
@@ -39,9 +39,9 @@
 ### Questions for senior
 ### Round 1
 
-## Review  <!-- senior -->
+## Review  <!-- senior; items as [Blocker|Should-fix|Nit] file:line - problem - required change -->
 ### Answers
 ### Round 1
 
-## QA  <!-- qa-backend / qa-frontend -->
+## QA  <!-- qa-backend / qa-frontend; criteria PASS/FAIL with evidence, Attacks tried, failures -->
 ### Round 1
