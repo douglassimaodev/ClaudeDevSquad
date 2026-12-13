@@ -79,6 +79,7 @@ QA verifies migrations and data behaviour on a **brand-new database it creates a
 - **Create + migrate:** run `dotnet ef database update --connection "<connection string>"` from the backend folder, with `--project`/`--startup-project` as the solution needs. EF creates the database if it does not exist and applies every migration from zero, which also proves the migrations work on a clean MariaDB.
 - **Run the API against it:** set the environment variable `ConnectionStrings__DefaultConnection` to that connection string for the `dotnet run` process (never edit `appsettings*.json`).
 - **Integration tests**, if the project has them, use the same connection string via the same variable (see `references/backend-tests.md`).
+- **E2E database:** `qa-automation` has one dedicated `<project>_qa_e2e`, kept between runs, which it may reset, migrate and seed freely. The create-and-drop steps here do not apply to it, and QA never uses or drops it.
 - **Clean up** when QA finishes (pass or fail): `DROP DATABASE IF EXISTS <name>;` with the MariaDB client (`mariadb` on PATH, or `C:/Program Files/MariaDB */bin/mariadb.exe`) using `-hlocalhost -uroot -proot`. Only ever drop names containing `_qa_`.
 - If the login fails, report `BLOCKED` with the error; do not try other credentials.
 - Developers and seniors who need a real database for a task use the same convention (a `_qa_` name, created and dropped the same way).

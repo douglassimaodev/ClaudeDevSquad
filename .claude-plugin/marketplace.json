@@ -1,13 +1,13 @@
 {
   "name": "dev-squad-marketplace",
   "owner": { "name": "devsys" },
-  "metadata": { "description": "dev-squad: 9-agent .NET + Angular team (tech lead, junior, senior, QA, UI designer, on-request security red team) driven by ProjectInfo/." },
+  "metadata": { "description": "dev-squad: 10-agent .NET + Angular team (tech lead, junior, senior, QA, Playwright automation, UI designer, on-request security red team) driven by ProjectInfo/." },
   "plugins": [
     {
       "name": "dev-squad",
       "source": "./plugins/dev-squad",
-      "description": "Tech lead plus backend (.NET) and frontend (Angular) junior, senior and QA agents and a UI designer that hand work to each other through ProjectInfo/tasks.",
-      "version": "0.4.0"
+      "description": "Tech lead plus backend (.NET) and frontend (Angular) junior, senior and QA agents, a Playwright automation engineer and a UI designer that hand work to each other through ProjectInfo/tasks.",
+      "version": "0.5.0"
     }
   ]
 }

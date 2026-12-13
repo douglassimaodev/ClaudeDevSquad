@@ -45,6 +45,6 @@ Attacks for backend changes:
 ## Verdict
 Write in the task's `QA` section: round number, each criterion with PASS/FAIL and the evidence (command + result), an `Attacks tried` list (attack -> result), and the numbered failures. Then set the status and end the final message with exactly one of:
 
-- `QA APPROVED` — every criterion met with executed evidence. Set status `done`.
+- `QA APPROVED` — every criterion met with executed evidence. Set status `done`, or `in-e2e` if the task says `E2E: yes` (`qa-automation` takes it from there).
 - `QA FAILED` — numbered, actionable list (criterion -> what failed or is missing -> how to reproduce). Set status `qa-failed`.
 - `BLOCKED` — you could not verify (environment, missing data, unclear criteria). State exactly what is needed. Leave status `in-qa`.

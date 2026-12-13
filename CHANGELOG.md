@@ -4,6 +4,18 @@ All notable changes to the `dev-squad` plugin. Write notes under **Unreleased** 
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-13
+
+### Added
+- Agent `qa-automation` (Sonnet 5.5): owns the Playwright end-to-end suite. Sets it up once per project, automates the user flows of tasks marked `E2E: yes`, runs them against the real app and API on its own persistent database (`<project>_qa_e2e`, reset whenever needed), and reports product bugs. Its tests are reviewed by the backend or frontend senior (by task area) before the task is `done` (statuses `e2e-review` / `e2e-changes`). Never changes application code. Also available on request ("write e2e tests for login").
+- Skill `playwright-e2e` with reference code (setup/config, fixtures, login, flow, refusal and failure specs, page object, flaky triage).
+- Task statuses `in-e2e`, `e2e-review`, `e2e-changes`, task field `E2E: yes|no` and task section `E2E`; eval `route-automate-e2e`.
+
+### Changed
+- **One task per conversation by default:** after a task is `done` the orchestrator stops until the user types `/clear` and asks to continue. Existing projects get this too; set `Clear between tasks: no` in `ProjectInfo/project.md` to keep the old behaviour.
+- `techlead` marks the task that completes a user flow `E2E: yes`; QA agents hand those to `qa-automation` instead of closing them.
+- Playwright conventions moved from `angular-stack` to `playwright-e2e`.
+
 ## [0.4.0] - 2026-12-07
 
 ### Added

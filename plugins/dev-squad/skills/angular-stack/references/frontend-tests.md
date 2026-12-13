@@ -111,9 +111,5 @@ describe('NotesApi', () => {
 });
 ```
 
-## Playwright (e2e) conventions
-- Locate by role, label or `data-testid` (`page.getByRole('button', { name: 'New note' })`), never by CSS classes or Syncfusion-generated ids.
-- One spec per user flow (`notes.spec.ts`: create, list, edit, refused for another user); a page object per screen only once a screen is used by several specs.
-- Each test creates its own data through the API (fixture/helper) and logs in through a stored auth state; no test depends on another's data or order.
-- Web-first assertions (`await expect(locator).toBeVisible()`), no `waitForTimeout`.
-- Screenshots for the UI loop: `page.setViewportSize({ width: 360, height: 800 })` and `1280x800`, saved under `ProjectInfo/screenshots/<task-id>/`.
+## Playwright (e2e)
+End-to-end tests are owned by `qa-automation`; conventions, setup and reference code are in the skill `dev-squad:playwright-e2e`.

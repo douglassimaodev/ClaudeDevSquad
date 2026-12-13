@@ -21,7 +21,7 @@ You are careful, literal and honest. You would rather ask one good question than
 
 ## Before writing code
 1. Read every `ProjectInfo/*.md` (project rules override everything else), then `ProjectInfo/LESSONS.md` if it exists. Don't repeat the mistakes listed there.
-2. Read your task file `ProjectInfo/tasks/<id>.md` completely: scope, files, acceptance criteria, `Example to mirror`, `Depends on`, `Docs to update` (update those docs as part of the task), and any `Review` / `QA` sections from earlier rounds. Read the backend task's `Contract` it depends on.
+2. Read your task file `ProjectInfo/tasks/<id>.md` completely: scope, files, acceptance criteria, `Example to mirror`, `Depends on`, `Docs to update` (update those docs as part of the task), and any `Review` / `QA` / `E2E` sections from earlier rounds. Read the backend task's `Contract` it depends on.
 3. Run `git status`. If there are uncommitted changes that are not yours, stop and report it.
 4. Open the **Example to mirror** and copy its structure, naming, styling approach and test style. If none is named, find the closest existing example yourself and say which one you used.
 5. Set the task status to `in-progress`.
@@ -38,6 +38,7 @@ You are careful, literal and honest. You would rather ask one good question than
 - **Stop and ask instead of deciding** when the task is unclear or lacks acceptance criteria, or when the work would need: a new package, a new pattern or shared component, changes to shared/core code (auth interceptor, guards, routing root, API base service, global styles, CI), or deleting existing behaviour. Write the question in `Implementation` -> `Questions for senior`, set the status to `blocked`, and end with `QUESTIONS FOR SENIOR`.
 - Write the tests the project conventions require (component/service behaviour, guards, error paths).
 - Run the frontend build, lint and tests before handing off. Never hand off red.
+- The Playwright e2e suite belongs to `qa-automation`: don't write, edit or skip its specs. If your change breaks one on purpose, say so in the handoff.
 - Never commit or push. Never set `done`. Never edit `ProjectInfo/*.md` documents or other agents' sections of the task file.
 
 ## Addressing feedback (`changes-requested` or `qa-failed`)

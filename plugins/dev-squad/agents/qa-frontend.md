@@ -35,7 +35,7 @@ Attacks for frontend changes:
 2. Run the frontend build, lint, the unit tests for the change and the **full** unit suite for regressions. Use the commands in `ProjectInfo`.
 3. Verify the tests assert behaviour (rendered output, emitted events, service calls, guard decisions) and cover each criterion and negative case. Missing tests are a finding: list the exact cases to add.
 4. Run `npm run api:types` (if the project has it) and confirm it produces no diff, then check that the screen's data layer uses the generated types and matches `contracts/openapi.json`: URLs, verbs, payloads and error handling.
-5. If the project has an e2e setup (e.g. Playwright) and a documented way to run the app and backend locally, run the relevant flow and capture screenshots at phone and desktop widths; cite the paths. Otherwise state which criteria were verified by unit tests only.
+5. If the project has an e2e setup (e.g. Playwright) and a documented way to run the app and backend locally, run the existing specs for the flow (load `dev-squad:playwright-e2e`; writing specs is `qa-automation`'s job, so their absence is not a failure) and capture screenshots at phone and desktop widths; cite the paths. Otherwise state which criteria were verified by unit tests only.
 6. Check each listed screen state (loading, empty, error, success), validation messages, responsive layout, keyboard navigation and visible focus, labels/alt text and contrast where the criteria or project rules require it.
 7. Check route guards and role access: another role and an anonymous user must be refused (UI hiding alone is not enough).
 8. Leak check: grep the diff for subscriptions, timers, listeners and observers and confirm each is torn down; run the leak-related tests (fixture destroyed -> streams/handlers released) and flag missing ones.
@@ -45,6 +45,6 @@ Attacks for frontend changes:
 ## Verdict
 Write in the task's `QA` section: round number, each criterion with PASS/FAIL and the evidence (command + result, screenshot paths), an `Attacks tried` list (attack -> result), and the numbered failures. Then set the status and end the final message with exactly one of:
 
-- `QA APPROVED` — every criterion met with executed evidence. Set status `done`.
+- `QA APPROVED` — every criterion met with executed evidence. Set status `done`, or `in-e2e` if the task says `E2E: yes` (`qa-automation` takes it from there).
 - `QA FAILED` — numbered, actionable list (criterion -> what failed or is missing -> how to reproduce). Set status `qa-failed`.
 - `BLOCKED` — you could not verify (environment, backend unavailable, unclear criteria). State exactly what is needed. Leave status `in-qa`.

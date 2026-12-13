@@ -1,10 +1,11 @@
 # T-000 — <short title>
 
-- **Status:** todo   <!-- todo | in-progress | blocked | in-review | changes-requested | in-qa | qa-failed | done -->
+- **Status:** todo   <!-- todo | in-progress | blocked | in-review | changes-requested | in-qa | qa-failed | in-e2e | e2e-review | e2e-changes | done -->
 - **Area:** backend   <!-- backend | frontend -->
 - **Milestone:** M1.1   <!-- the MILESTONES.md item this task belongs to -->
 - **Pattern-setting:** no   <!-- yes = sets a precedent later tasks mirror (new pattern, shared/core change, dependency, schema decision); reviewed more strictly; ui-designer implements it when UI: yes -->
 - **UI:** no   <!-- yes = needs approved design.md, screenshots and the ui-design skill -->
+- **E2E:** no   <!-- yes = completes a user flow; qa-automation writes and runs Playwright tests after QA approves -->
 - **Depends on:** none   <!-- e.g. T-001 -->
 - **Created by:** techlead
 - **Example to mirror:** <path of an existing file, or "junior picks the closest existing example">
@@ -44,4 +45,7 @@
 ### Round 1
 
 ## QA  <!-- qa-backend / qa-frontend; criteria PASS/FAIL with evidence, Attacks tried, failures -->
+### Round 1
+
+## E2E  <!-- qa-automation; criteria -> test name, results, spec files, failures tagged [frontend]/[backend] -->
 ### Round 1

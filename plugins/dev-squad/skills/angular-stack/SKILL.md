@@ -9,7 +9,7 @@ Defaults derived from a reference project (TradesApp: Angular 22, signals, stand
 
 **Reference code** (read the one you need, when you need it):
 - `references/frontend-patterns.md` - page container with load state, presentational component, feature API service, manual subscription done right, interceptor, typed form with server errors.
-- `references/frontend-tests.md` - component test, leak test, service test, Playwright conventions.
+- `references/frontend-tests.md` - component test, leak test, service test. End-to-end tests: skill `dev-squad:playwright-e2e`.
 - The .NET <-> Angular wire rules (errors, paging, dates, enums, auth, CORS, proxy) are in the skill `dev-squad:dotnet-angular-integration`. Visual rules and Syncfusion theming are in `dev-squad:ui-design`.
 
 Juniors: read the references when the task has no `Example to mirror` or is the first of its kind; existing project code always wins over them.
