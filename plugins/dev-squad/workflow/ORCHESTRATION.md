@@ -38,6 +38,17 @@ If the conversation is getting long, finish the current step, make sure the task
 | `ui-designer` | Writes `ProjectInfo/design.md`, builds the design system and pattern-setting UI (admin shell, themed components) | UI pattern-setting tasks |
 | `security` | Red team: only when the user asks, attacks this project's own app, confirms vulnerabilities and reports remediation to the tech lead | No (reports only) |
 
+### Display names
+
+Every time you start a team agent, begin the Agent call's `description` with its display name, then `: ` and a short task title, e.g. `Mak J-BE: implement T-012`. Pixel Agents and other viewers show this text. `subagent_type` stays the agent name from the table above.
+
+| Agent | Display name |
+|---|---|
+| `techlead` | `Douglas TechLead` |
+| `backend-junior` | `Mak J-BE` |
+| `frontend-junior` | `Jean J-FE` |
+| any other | its agent name, e.g. `backend-senior` |
+
 ## Routing (re-evaluate on every user message)
 
 | User intent | Start |

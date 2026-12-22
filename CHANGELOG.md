@@ -4,6 +4,9 @@ All notable changes to the `dev-squad` plugin. Write notes under **Unreleased** 
 
 ## [Unreleased]
 
+### Changed
+- Every agent is started with its display name at the front of the task title (`Douglas TechLead`, `Mak J-BE`, `Jean J-FE`, otherwise the agent name), so viewers such as Pixel Agents can tell them apart.
+
 ## [0.5.0] - 2026-12-13
 
 ### Added

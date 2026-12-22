@@ -7,7 +7,7 @@
       "name": "dev-squad",
       "source": "./plugins/dev-squad",
       "description": "Tech lead plus backend (.NET) and frontend (Angular) junior, senior and QA agents, a Playwright automation engineer and a UI designer that hand work to each other through ProjectInfo/tasks.",
-      "version": "0.5.0"
+      "version": "0.5.1"
     }
   ]
 }
